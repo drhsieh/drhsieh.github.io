@@ -57,7 +57,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../site.css?v=20261220-visitfix">
 </head>
 <body>
 <a class="skip-link" href="#top">跳至主要內容</a>
@@ -109,7 +109,7 @@
       <div class="glp1-table-wrap" id="comparison">
         <table class="glp1-table">
           <caption>兩隻常見每週一次瘦瘦筆的定位與試驗平均體重變化（不同試驗不可直接排名）</caption>
-          <colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+          <colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
           <thead>
             <tr>
               <th scope="col">比較項目</th>
@@ -328,6 +328,16 @@ if(e.target.closest('a')){links.classList.remove('open');btn.setAttribute('aria-
 document.addEventListener('keydown',function(e){
 if(e.key==='Escape'&&links.classList.contains('open')){
 links.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus();
+}
+});
+document.addEventListener('click',function(e){
+if(links.classList.contains('open')&&!e.target.closest('header.site')){
+links.classList.remove('open');btn.setAttribute('aria-expanded','false');
+}
+});
+window.addEventListener('resize',function(){
+if(window.innerWidth>980&&links.classList.contains('open')){
+links.classList.remove('open');btn.setAttribute('aria-expanded','false');
 }
 });
 /* 閱讀進度＋回頂部 */

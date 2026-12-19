@@ -331,11 +331,11 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px;padding:
 :root{
   --ink:#40375e; --teal:#6c5aa8; --teal-2:#5f4da3; --mint:#dcf3e6; --mint-2:#eefaf3;
   --paper:#fffaf6; --gold:#bf4526; --amber:#ff8a5c; --amber-2:#ffa07a;
-  --muted:#655d7d; --line:#f0e2f2; --card:#ffffff; --warn-bg:#fff3c9; --warn-line:#f2cf7e;
+  --muted:#5d5478; --line:#f0e2f2; --card:#ffffff; --warn-bg:#fff3c9; --warn-line:#f2cf7e;
   --shadow:0 14px 34px rgba(108,90,168,.14);
   --radius:28px;
   --peach:#ffe7d6; --pink:#ffe3ec; --sky:#ddefff; --lav:#eae3fb; --butter:#fff3c9;
-  --coral-d:#bf4526; --berry:#b03a63; --green:#1f7a55; --blue:#2f66a3; --plum:#6c5aa8; --amber-d:#7a5200;
+  --coral-d:#bf4526; --berry:#b03a63; --green:#176346; --blue:#2f66a3; --plum:#5f4da3; --amber-d:#7a5200;
 }
 ::selection{background:var(--pink)}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:8px}
@@ -732,8 +732,8 @@ a{touch-action:manipulation}
 .article-toc a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--lav);color:var(--plum);font-weight:700;font-size:.94rem;line-height:1.4}
 .article-toc a:hover{background:var(--pink);color:var(--berry)}
 .article-toc a.current{background:var(--berry);color:#fff}
-.glp1-article .glp1-sub,.glp1-article .glp1-table-wrap{scroll-margin-top:96px}
-#references{scroll-margin-top:80px}
+.glp1-article .glp1-sub,.glp1-article .glp1-table-wrap{scroll-margin-top:10px}
+#references{scroll-margin-top:6px}
 .to-top{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;border:2px solid #fff;border-radius:999px;background:var(--berry);color:#fff;font-weight:700;font-size:.95rem;padding:12px 20px;min-height:48px;cursor:pointer;box-shadow:0 10px 24px rgba(176,58,99,.30)}
 .to-top:hover{background:#9c2f55}
 .to-top[hidden]{display:none}
@@ -756,7 +756,9 @@ a{touch-action:manipulation}
 /* 右欄卡片不被格線拉高（平板雙欄／手機單欄皆貼合內容） */
 .about-grid>div:last-child{align-content:start}
 .about-grid>div:last-child .info-card{align-self:start;height:auto}
-/* 桌機內距與照護團隊卡（.info-card）一致：24px 26px，標題／內文／連結同一左緣，不貼邊 */
+/* 桌機內距與照護團隊卡（.info-card）一致：24px 26px，標題／內文／連結同一左緣，不貼邊。
+   就醫資訊卡勿加 id="visit"：舊版 #visit{padding:64px 0}（全寬 section 用）
+   若被瀏覽器快取，ID 選擇器特異性高於此規則，會使內文貼左右邊緣。 */
 .about-grid .info-card.visit-card{margin-bottom:0;padding:24px 26px;height:fit-content;box-sizing:border-box;text-align:left}
 .visit-card>*{margin-left:0;margin-right:0}
 .visit-head{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted #b9dfc9;margin-bottom:12px}
@@ -771,4 +773,97 @@ a{touch-action:manipulation}
   .visit-head{padding-bottom:8px;margin-bottom:10px}
   .visit-head h3{font-size:1.18rem}
   .visit-card p{font-size:.97rem;line-height:1.75}
+}
+
+/* ===== 整體閱讀優化（2026-12-20）：桌機／平板／手機，內容與連結不變 ===== */
+/* 標題均衡斷行、內文避免孤字；內文連結加底線，不只靠顏色辨識 */
+h1,h2,h3{text-wrap:balance}
+p,li,figcaption{text-wrap:pretty}
+/* BMI 標題較長，字級略收使桌機雙欄時維持一行、不留孤字 */
+#tool h2{font-size:clamp(1.65rem,3vw,2.3rem);text-wrap:pretty}
+p a,li a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.menu-btn{min-height:44px;padding-inline:18px}
+.breadcrumb a,.foot-nav a{min-height:44px}
+.equipment-links a{display:inline-flex;align-items:center;min-height:44px}
+.hero-tool-link{padding-block:10px;margin-top:4px}
+
+/* 閱讀路徑卡：編號在上、標題用滿卡寬，避免桌機四欄時標題被擠到斷行 */
+.quick a{flex-direction:column;align-items:flex-start;gap:12px;position:relative}
+.quick .glyph{flex:0 0 42px;width:42px;height:42px}
+.quick .arrow{position:absolute;top:20px;right:20px;margin:0}
+.quick strong{font-size:1.04rem}
+
+/* 卡片高度貼合內容，不被同列較高卡片拉出大片空白 */
+.choose-grid,.about-detail{align-items:start}
+/* 醫師介紹中欄插圖桌機／平板跟隨捲動，不在欄內留下大段空置 */
+.portrait{position:sticky;top:96px;align-self:start}
+
+/* 單篇衛教文章時改寬版橫式卡（圖左文右），不留右側大片空白；
+   之後新增第二篇起自動回復原本格線卡 */
+@media (min-width:701px){
+  .article-card:only-child{grid-column:1/-1;width:min(920px,100%);display:grid;grid-template-columns:320px minmax(0,1fr);column-gap:34px;align-items:start}
+  .article-card:only-child .article-thumb{grid-row:1/span 5;margin:0;height:100%;min-height:300px}
+  .article-card:only-child .article-thumb img{height:100%;aspect-ratio:auto}
+  .article-card:only-child .btn{justify-self:start;margin-top:0}
+}
+
+/* 長段落行寬上限：文章頁正文與首頁收尾段落不再橫跨整個容器 */
+.glp1-article .wrap>.lead,.glp1-article .wrap>.src-line{max-width:880px}
+.glp1-article .lead{line-height:1.85}
+#goal .wrap>.lead{max-width:880px}
+.faq-list,.refs{max-width:880px}
+.article-hero{max-width:460px}
+
+/* 頁尾：右欄加寬、醫師資訊標籤欄收窄，減少不必要斷行 */
+.foot-grid{grid-template-columns:minmax(210px,.65fr) minmax(0,1.6fr)}
+.physician-info .reg-row{grid-template-columns:5em minmax(0,1fr)}
+
+/* 平板：主圖不被拉成過扁的橫幅；BMI 表單置中限寬；健康主題清單雙欄 */
+@media (min-width:641px) and (max-width:880px){
+  .hero-media{width:min(560px,100%);margin-inline:auto;height:520px;min-height:0}
+  .svc-wide ul{grid-template-columns:1fr 1fr}
+}
+@media (max-width:880px){
+  .portrait{position:static}
+  .bmi-card{width:100%;max-width:640px;margin-inline:auto}
+  .legal-notice{line-height:1.55}
+  /* 手機首屏收緊：資格標籤間距縮小、兩顆按鈕並排，減少捲動才看到主圖 */
+  .hero-creds{gap:7px;margin-bottom:20px}
+  .hero-creds li{padding:5px 13px;font-size:.9rem}
+  .hero-ctas .btn{flex:1 1 0}
+  .hero-ctas .btn:first-child{flex-basis:0}
+}
+
+/* 手機：閱讀路徑回復橫式列、首圖略收高、標籤換行時維持圓角形狀 */
+@media (max-width:520px){
+  section{padding:52px 0}
+  .quick a{flex-direction:row;align-items:center;gap:14px;padding:16px 18px}
+  .quick .arrow{position:static;margin-left:auto}
+  .hero-media{height:min(400px,108vw)}
+  .hero .sub{line-height:1.7}
+  .hero-ctas .btn{padding-inline:10px;font-size:.98rem}
+  .hero-creds li{font-size:.88rem;border-radius:20px}
+  .tags span{border-radius:20px}
+  .article-hero{max-width:400px}
+  .physician-info .reg-row{grid-template-columns:4.6em minmax(0,1fr);gap:10px}
+  .glp1-table{font-size:.9rem}
+  .glp1-table th,.glp1-table td{padding:10px 7px}
+  /* BMI 欄位手機維持雙欄（身高／體重、腰圍／性別），表單不被拉得過長 */
+  .bmi-fields{grid-template-columns:1fr 1fr;gap:14px 12px}
+  .bmi-fields label,.sex-field legend{font-size:.92rem}
+  .bmi-fields input{padding-inline:12px}
+}
+@media (max-width:359px){
+  .bmi-fields{grid-template-columns:1fr}
+}
+
+/* 列印：長章節自然跨頁、卡片不被切半、頁尾改白底黑字 */
+@media print{
+  section{break-inside:auto}
+  h2,h3{break-after:avoid}
+  .info-card,.svc,.choose-card,.pr,.article-card,details{break-inside:avoid}
+  .portrait,.hyperbaric-side{position:static}
+  .hero{background:#fff}
+  footer{background:#fff;color:#222}
+  footer .brand,footer p,footer a,.physician-info dt,.physician-info dd,.physician-info .no-transcribe{color:#222}
 }

@@ -181,7 +181,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261220-overall">
+<link rel="stylesheet" href="assets/site.css?v=20261220-visitfix">
 </head>
 <body>
 <a class="skip-link" href="#top">跳至主要內容</a>
@@ -288,8 +288,10 @@
             <li><strong>個管師</strong>——療程安排、追蹤提醒與照護協調</li>
           </ul>
         </div>
-        <!-- 就醫資訊：屏基官方頁面參照連結（全站唯一） -->
-        <div class="info-card visit-card" id="visit" aria-label="就醫資訊">
+        <!-- 就醫資訊：屏基官方頁面參照連結（全站唯一）。勿加回 id="visit"：
+             舊版全寬 section 的 #visit{padding:64px 0} 若被瀏覽器快取，
+             ID 選擇器會蓋掉卡片內距，使內文貼左右邊緣。 -->
+        <div class="info-card visit-card" aria-label="就醫資訊">
           <div class="visit-head">
             <h3>需要就醫時</h3>
             <p class="eyebrow">就醫資訊</p>
