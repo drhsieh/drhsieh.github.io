@@ -751,3 +751,22 @@ a{touch-action:manipulation}
 @media print{
   .read-progress,.article-toc,.to-top{display:none!important}
 }
+
+/* ===== 就醫資訊卡版面優化（2026-12-20）：高度貼合內容、連結不斷行 ===== */
+/* 右欄卡片不被格線拉高（平板雙欄／手機單欄皆貼合內容） */
+.about-grid>div:last-child{align-content:start}
+.about-grid>div:last-child .info-card{align-self:start;height:auto}
+.visit-card{margin-bottom:0;padding:22px 24px;height:fit-content}
+.visit-head{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted #b9dfc9;margin-bottom:12px}
+.visit-head h3{padding-bottom:0;border-bottom:none;margin-bottom:0;font-size:1.22rem;line-height:1.35}
+.visit-card .eyebrow{margin:0;background:#fff;color:var(--green);font-size:.8rem;padding:4px 14px;white-space:nowrap}
+.visit-card p{font-size:.98rem;line-height:1.78;color:#554d73}
+.visit-card .visit-ref{margin-top:8px}
+.visit-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:2px;padding:4px 2px;font-size:1.02rem;font-weight:900;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+.visit-link:hover{color:var(--berry)}
+@media (max-width:520px){
+  .visit-card{padding:20px}
+  .visit-head{padding-bottom:8px;margin-bottom:10px}
+  .visit-head h3{font-size:1.18rem}
+  .visit-card p{font-size:.97rem;line-height:1.75}
+}
