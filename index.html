@@ -181,7 +181,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261220-visit-align">
+<link rel="stylesheet" href="assets/site.css?v=20261220-overall">
 </head>
 <body>
 <a class="skip-link" href="#top">跳至主要內容</a>
@@ -191,7 +191,7 @@
 <header class="site">
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="謝偉倫醫師｜體重管理與代謝健康首頁"><span class="latin">HSIEH</span><span class="name">謝偉倫醫師</span></a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">選單</button>
+    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="navLinks">選單</button>
     <nav class="nav-links" id="navLinks" aria-label="主要導覽">
       <a href="#about">醫師介紹</a>
       <a href="#health-topics">健康主題</a>
@@ -942,6 +942,16 @@
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'&&links.classList.contains('open')){
       links.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus();
+    }
+  });
+  document.addEventListener('click',function(e){
+    if(links.classList.contains('open')&&!e.target.closest('header.site')){
+      links.classList.remove('open');btn.setAttribute('aria-expanded','false');
+    }
+  });
+  window.addEventListener('resize',function(){
+    if(window.innerWidth>980&&links.classList.contains('open')){
+      links.classList.remove('open');btn.setAttribute('aria-expanded','false');
     }
   });
 
