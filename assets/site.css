@@ -756,7 +756,9 @@ a{touch-action:manipulation}
 /* 右欄卡片不被格線拉高（平板雙欄／手機單欄皆貼合內容） */
 .about-grid>div:last-child{align-content:start}
 .about-grid>div:last-child .info-card{align-self:start;height:auto}
-/* 桌機內距與照護團隊卡（.info-card）一致：24px 26px，標題／內文／連結同一左緣，不貼邊 */
+/* 桌機內距與照護團隊卡（.info-card）一致：24px 26px，標題／內文／連結同一左緣，不貼邊。
+   就醫資訊卡勿加 id="visit"：舊版 #visit{padding:64px 0}（全寬 section 用）
+   若被瀏覽器快取，ID 選擇器特異性高於此規則，會使內文貼左右邊緣。 */
 .about-grid .info-card.visit-card{margin-bottom:0;padding:24px 26px;height:fit-content;box-sizing:border-box;text-align:left}
 .visit-card>*{margin-left:0;margin-right:0}
 .visit-head{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px dotted #b9dfc9;margin-bottom:12px}
