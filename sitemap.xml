@@ -1,15 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://drhsieh.github.io/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image>
+      <image:loc>https://drhsieh.github.io/assets/portrait-clinic-bmi-fixed.webp</image:loc>
+      <image:caption>謝偉倫醫師 Q 版形象圖</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhsieh.github.io/assets/hero-plate.webp</image:loc>
+      <image:caption>完整均衡餐盤與心臟代謝健康插圖</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhsieh.github.io/assets/body-composition-clinic.jpg</image:loc>
+      <image:caption>身體組成分析儀站立式量測台與手握電極把手</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhsieh.github.io/assets/laser-therapy-clinic.webp</image:loc>
+      <image:caption>雷射照射設備類型介紹示意</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhsieh.github.io/assets/hyperbaric-chamber.webp</image:loc>
+      <image:caption>高壓氧艙類型介紹示意照片</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://drhsieh.github.io/assets/articles/glp1-comparison.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-23</lastmod>
+    <image:image>
+      <image:loc>https://drhsieh.github.io/assets/glp1-comparison-illustration.webp</image:loc>
+      <image:caption>示意圖：女性坐在桌前思考，桌上盤子平放兩支無品牌注射筆</image:caption>
+    </image:image>
   </url>
 </urlset>
