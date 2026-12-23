@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- GitHub Pages 打包時將本檔置於網站根目錄並命名為 sitemap.xml（artifact 僅提供 index.html 與 assets/，故暫存於 assets/ 下）。 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
@@ -23,6 +24,18 @@
     <image:image>
       <image:loc>https://drhsieh.github.io/assets/hyperbaric-chamber.webp</image:loc>
       <image:caption>高壓氧艙類型介紹示意照片</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhsieh.github.io/assets/fatty-liver-illustration.webp</image:loc>
+      <image:caption>示意圖：Q 版肝臟角色與愛心角色、皮尺、啞鈴與蔬菜</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://drhsieh.github.io/assets/articles/fatty-liver.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image>
+      <image:loc>https://drhsieh.github.io/assets/fatty-liver-illustration.webp</image:loc>
+      <image:caption>示意圖：Q 版肝臟角色表面有幾滴脂肪油滴，旁邊有愛心角色、皮尺、啞鈴與蔬菜</image:caption>
     </image:image>
   </url>
   <url>
