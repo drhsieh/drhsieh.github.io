@@ -131,7 +131,7 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(251,253,252,.94);ba
 .bodycomp{background:var(--mint-2)}
 .bodycomp-side{display:grid;gap:24px;align-content:start}
 .bodycomp-side figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 10px 28px rgba(11,52,56,.05);padding:14px 14px 16px}
-.bodycomp-side figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#eef4f1;opacity:1;visibility:visible;border-radius:calc(var(--radius) - 6px)}
+.bodycomp-side figure img{display:block;width:100%;height:auto;object-fit:contain;background:#eef4f1;opacity:1;visibility:visible;border-radius:calc(var(--radius) - 6px)}
 .bodycomp-side figcaption{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;line-height:1.6;text-align:center}
 .bodycomp-side figcaption strong{display:block;color:var(--ink);font-size:.98rem}
 .metric-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px}
