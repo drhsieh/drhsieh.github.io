@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://drhsieh.github.io/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://drhsieh.github.io/assets/og-home-1200x630.jpg</image:loc>
       <image:caption>謝偉倫醫師體重管理與代謝健康衛教網站分享圖</image:caption>
@@ -68,4 +68,5 @@
   </url>
   <url><loc>https://drhsieh.github.io/assets/articles/glp1-herpes.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://drhsieh.github.io/assets/articles/glp1-eye.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://drhsieh.github.io/assets/articles/glp1-hairloss.html</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>
